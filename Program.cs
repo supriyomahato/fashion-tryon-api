@@ -1,9 +1,15 @@
+using FashionTryOn.Api.Repositories;
+using FashionTryOn.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<IOutfitRepository, OutfitRepository>();
+builder.Services.AddScoped<IOutfitService, OutfitService>();
+
 
 // CORS for React
 builder.Services.AddCors(options =>

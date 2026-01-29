@@ -31,3 +31,4 @@ C:\Users\supri\Projects\FashionTryOn.Api\obj\Debug\net8.0\refint\FashionTryOn.Ap
 C:\Users\supri\Projects\FashionTryOn.Api\obj\Debug\net8.0\FashionTryOn.Api.pdb
 C:\Users\supri\Projects\FashionTryOn.Api\obj\Debug\net8.0\FashionTryOn.Api.genruntimeconfig.cache
 C:\Users\supri\Projects\FashionTryOn.Api\obj\Debug\net8.0\ref\FashionTryOn.Api.dll
+C:\Users\supri\Projects\FashionTryOn.Api\obj\Debug\net8.0\FashionTryOn.Api.sourcelink.json

@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using FashionTryOn.Api.DTOs;
+using FashionTryOn.Api.Services;
 
 namespace FashionTryOn.Api.Controllers;
 
@@ -7,27 +7,29 @@ namespace FashionTryOn.Api.Controllers;
 [Route("api/outfits")]
 public class OutfitsController : ControllerBase
 {
-    [HttpGet]
-    public IActionResult GetOutfits()
-    {
-        var outfits = new List<OutfitResponseDto>
-        {
-            new()
-            {
-                Id = 1,
-                Name = "Casual Denim Jacket",
-                ImageUrl = "https://example.com/jacket.png",
-                AffiliateUrl = "https://affiliate-link.com/jacket"
-            },
-            new()
-            {
-                Id = 2,
-                Name = "Summer Floral Dress",
-                ImageUrl = "https://example.com/dress.png",
-                AffiliateUrl = "https://affiliate-link.com/dress"
-            }
-        };
+    private readonly IOutfitService _outfitService;
 
+    public OutfitsController(IOutfitService outfitService)
+    {
+        _outfitService = outfitService;
+    }
+
+    // GET: /api/outfits
+    [HttpGet]
+    public IActionResult GetAll()
+    {
+        var outfits = _outfitService.GetAllOutfits();
         return Ok(outfits);
+    }
+
+    // GET: /api/outfits/{id}
+    [HttpGet("{id:int}")]
+    public IActionResult GetById(int id)
+    {
+        var outfit = _outfitService.GetOutfitById(id);
+        if (outfit == null)
+            return NotFound();
+
+        return Ok(outfit);
     }
 }
